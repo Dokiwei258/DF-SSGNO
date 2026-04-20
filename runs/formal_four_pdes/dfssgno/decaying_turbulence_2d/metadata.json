@@ -1,0 +1,30 @@
+{
+  "pde": "decaying_turbulence_2d",
+  "model_type": "dfssgno",
+  "model_hyperparameters": {
+    "latent_channels": 16,
+    "dt": 0.05,
+    "num_derivative_branches": 4,
+    "num_product_pairs": 4,
+    "smooth_filter_strength": 1.0,
+    "num_internal_substeps": 1
+  },
+  "parameter_count": 857,
+  "trainable_parameter_count": 857,
+  "training_time_seconds": 68.1276439219946,
+  "epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "device": "cuda",
+  "train_rollout_horizon": 1,
+  "train_one_step_loss_weight": 1.0,
+  "train_rollout_loss_weight": 0.0,
+  "train_rollout_terminal_loss_weight": 0.0,
+  "train_rollout_terminal_rms_loss_weight": 0.0,
+  "spectral_amplitude_loss_weight": 0.0,
+  "spectral_amplitude_low_band_weight": 1.0,
+  "spectral_amplitude_mid_band_weight": 1.0,
+  "spectral_amplitude_high_band_weight": 1.0,
+  "seed": 42,
+  "skip_existing": false
+}

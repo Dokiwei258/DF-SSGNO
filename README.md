@@ -85,7 +85,16 @@ baseline = build_core_model("fno", channel_count=1)
 
 这个精简工程只保留核心算法文件，没有把主工程里的数据桥接、训练器和评测脚本整包复制进来。
 
-如果你想直接跑四个标准 PDE 的训练、rollout 误差评估、长期物理量曲线和能谱演化图，请使用主工程中的 [scripts/demo_train_four_pdes.py](scripts/demo_train_four_pdes.py)。
+如果你想直接跑四个标准 PDE 的训练、rollout 误差评估、长期物理量曲线和能谱演化图，请使用主工程中的 `scripts/demo_train_four_pdes.py`。
+
+## Included results
+
+This standalone clean repository already contains one formal four-PDE DF-SSGNO result bundle:
+
+- `reports/formal_four_pdes/dfssgno/`
+- `reports/formal_four_pdes/comparison.md`
+- `reports/formal_four_pdes/comparison.json`
+- `runs/formal_four_pdes/dfssgno/`
 
 ## GitHub 发布
 
