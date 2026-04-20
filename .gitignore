@@ -12,3 +12,9 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
+.vscode/
+runs/apebench_four_pdes/
+runs/smoke_compare_models/
+runs/smoke_four_pdes/
+reports/smoke_compare_models/
+reports/smoke_four_pdes/

@@ -83,9 +83,68 @@ baseline = build_core_model("fno", channel_count=1)
 
 ## 训练与评测 demo
 
-这个精简工程只保留核心算法文件，没有把主工程里的数据桥接、训练器和评测脚本整包复制进来。
+这个精简工程现在包含一个可直接运行的四 PDE demo 脚本：`scripts/demo_train_four_pdes.py`。
 
-如果你想直接跑四个标准 PDE 的训练、rollout 误差评估、长期物理量曲线和能谱演化图，请使用主工程中的 `scripts/demo_train_four_pdes.py`。
+它会基于 `apebench` 的 physical scenarios 生成四类 PDE 数据，训练当前仓库里的 PyTorch 模型，并输出：
+
+- checkpoint / history / metadata
+- rollout nRMSE 曲线
+- 长期物理量曲线（RMS、能量、enstrophy、mass 等）
+- 能谱演化图和最终能谱对比图
+- 单模型 summary 报告和多模型 comparison 报告
+
+直接运行：
+
+```bash
+python scripts/demo_train_four_pdes.py
+```
+
+一次跑多个模型并自动生成 cross-model comparison：
+
+```bash
+python scripts/demo_train_four_pdes.py --model-types dfssgno fno unet iufno lite_edge lite_edge_banded
+```
+
+默认输出目录：
+
+- `runs/apebench_four_pdes/<model_type>/...`
+- `reports/apebench_four_pdes/<model_type>/summary.md`
+- `reports/apebench_four_pdes/comparison.md`
+
+如果你只想在仓库里保留最终正式报告，通常只需要保留 `comparison.md` 和各模型的 `summary.md`，训练产生的 `runs/...` 与中间图表产物适合本地保存、不建议提交。
+
+如果只想跑部分 PDE，例如 Kolmogorov 和 KS：
+
+```bash
+python scripts/demo_train_four_pdes.py --pdes kolmogorov_2d kuramoto_sivashinsky_1d
+```
+
+如果想复用已生成结果并跳过已有任务：
+
+```bash
+python scripts/demo_train_four_pdes.py --skip-existing
+```
+
+如果只想复用已有 checkpoint 重新评估和刷新图表、summary、comparison：
+
+```bash
+python scripts/demo_train_four_pdes.py --reuse-training-artifacts
+```
+
+## Lite 模型说明
+
+当前仓库里的 lite 路线现在分成两层：
+
+- 历史保留的 Kolmogorov 专用原型：`DFSSGNOKolmogorovLiteEdgePrototype` / `DFSSGNOKolmogorovLiteEdgeBandedPrototype`
+- 训练脚本里默认调用的通用 structured lite：`lite_edge` / `lite_edge_banded`
+
+通用 structured lite 会按 PDE 自动切换结构化线性骨架：
+
+- Kolmogorov 2D / Decaying Turbulence 2D：2D viscous linear skeleton
+- Burgers 2D：2-channel 2D viscous linear skeleton
+- Kuramoto-Sivashinsky 1D：1D KS linear skeleton
+
+因此 `lite_edge` 和 `lite_edge_banded` 已经可以直接参加四 PDE 对比，不再局限于 Kolmogorov 2D。
 
 ## Included results
 

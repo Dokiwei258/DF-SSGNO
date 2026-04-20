@@ -7,7 +7,12 @@ from typing import Any, Dict
 import torch
 
 from dfssgno_core.baselines import FNOBaseline, IUFNOBaseline, UNetBaseline
-from dfssgno_core.lite import DFSSGNOKolmogorovLiteEdgeBandedPrototype, DFSSGNOKolmogorovLiteEdgePrototype
+from dfssgno_core.lite import (
+    DFSSGNOKolmogorovLiteEdgeBandedPrototype,
+    DFSSGNOKolmogorovLiteEdgePrototype,
+    DFSSGNOStructuredLiteEdgeBandedPrototype,
+    DFSSGNOStructuredLiteEdgePrototype,
+)
 from dfssgno_core.original import DFSSGNO
 
 
@@ -40,11 +45,16 @@ def default_core_hyperparameters(model_type: str) -> Dict[str, Any]:
     if model_type == "lite_edge":
         return {
             "dt": 0.05,
+            "state_kind": "scalar_vorticity_2d",
+            "linear_family": "viscous",
             "viscosity_init": 1.0,
+            "instability_weight_init": 0.5,
+            "hyperdiffusion_weight_init": 4.0,
             "low_mode_count": 8,
             "hidden_state_dim": 12,
             "mlp_hidden_dim": 16,
             "num_forcing_modes": 4,
+            "forcing_kind": "kolmogorov",
             "smooth_filter_strength": 0.15,
             "filter_order": 8,
             "correction_scale_init": 0.10,
@@ -53,11 +63,16 @@ def default_core_hyperparameters(model_type: str) -> Dict[str, Any]:
     if model_type == "lite_edge_banded":
         return {
             "dt": 0.05,
+            "state_kind": "scalar_vorticity_2d",
+            "linear_family": "viscous",
             "viscosity_init": 1.0,
+            "instability_weight_init": 0.5,
+            "hyperdiffusion_weight_init": 4.0,
             "low_mode_count": 8,
             "hidden_state_dim": 12,
             "mlp_hidden_dim": 16,
             "num_forcing_modes": 4,
+            "forcing_kind": "kolmogorov",
             "smooth_filter_strength": 0.15,
             "filter_order": 8,
             "correction_scale_init": 0.10,
@@ -89,9 +104,9 @@ def build_core_model(
     if model_type == "iufno":
         return IUFNOBaseline(in_channels=channel_count, out_channels=channel_count, **model_kwargs)
     if model_type == "lite_edge":
-        return DFSSGNOKolmogorovLiteEdgePrototype(in_channels=channel_count, **model_kwargs)
+        return DFSSGNOStructuredLiteEdgePrototype(in_channels=channel_count, **model_kwargs)
     if model_type == "lite_edge_banded":
-        return DFSSGNOKolmogorovLiteEdgeBandedPrototype(in_channels=channel_count, **model_kwargs)
+        return DFSSGNOStructuredLiteEdgeBandedPrototype(in_channels=channel_count, **model_kwargs)
     raise ValueError(f"Unsupported model type: {model_type}")
 
 
